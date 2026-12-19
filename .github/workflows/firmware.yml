@@ -24,10 +24,11 @@ jobs:
   verify:
     name: Verify firmware artifacts
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
       - name: Check out firmware repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Fetch official MP10 v72 source image
         run: |
@@ -41,7 +42,7 @@ jobs:
         run: scripts/verify_release_artifacts.sh
 
       - name: Upload firmware build artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: mp10-v72-y260-firmware
           path: |
@@ -56,6 +57,7 @@ jobs:
   release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     needs: verify
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
@@ -63,7 +65,7 @@ jobs:
 
     steps:
       - name: Check out firmware repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Fetch official MP10 v72 source image
         run: |
